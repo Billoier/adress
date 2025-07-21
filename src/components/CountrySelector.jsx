@@ -1,46 +1,33 @@
 import React from "react";
 
 const CountrySelector = ({ countries, selectedCountry, onSelect }) => (
-  <div className="flex gap-4 overflow-x-auto pb-2">
+  <div className="flex gap-3 overflow-x-auto pb-2">
     {countries.map((country) => {
       const isSelected = country.code === selectedCountry;
-      
       return (
         <button
           key={country.code}
           onClick={() => onSelect(country.code)}
-          className={`relative flex flex-col items-center justify-center w-32 h-32 border-2 transition-all duration-300
-            ${isSelected 
-              ? "bg-gray-900 text-white border-gray-900"
-              : "bg-white text-gray-800 border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+          className={`relative flex flex-col items-center justify-center w-24 h-24 border text-xs font-normal transition-all duration-200 p-1
+            ${isSelected
+              ? "bg-black text-white border-black"
+              : "bg-white text-black border-gray-300 hover:border-black"
             }
-            focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2`}
+            focus:outline-none`}
         >
           {/* 国旗 */}
-          <span className="text-3xl mb-3">{country.flag}</span>
-          
+          <span className="text-xl mb-1 mt-1">{country.flag}</span>
           {/* 国家名称 */}
-          <span className="font-medium text-sm text-center leading-tight px-2">
+          <span className="font-medium text-xs text-center leading-tight px-0 mt-0.5">
             {country.name}
           </span>
-          
           {/* 选中状态指示器 */}
           {isSelected && (
-            <div className="absolute top-3 right-3 bg-white p-1.5">
-              <svg 
-                className="w-4 h-4 text-gray-900" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="3" 
-                viewBox="0 0 24 24"
-              >
-                <path 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
-                  d="M5 13l4 4L19 7" 
-                />
+            <span className="absolute top-1.5 right-1.5 w-5 h-5 flex items-center justify-center bg-white text-black border border-gray-300" style={{ borderRadius: '50%' }}>
+              <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-            </div>
+            </span>
           )}
         </button>
       );

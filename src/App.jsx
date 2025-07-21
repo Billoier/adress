@@ -15,10 +15,10 @@ function App() {
         {/* Header Section */}
         <div className="mb-6 pb-0">
           <div className="flex flex-row items-end justify-between mb-6">
-            <h1 className="text-5xl font-bold text-gray-900">Global Address Forms</h1>
-            <p className="text-xl text-gray-600 ml-8 whitespace-nowrap">Each country has its own address format. Choose yours to get started.</p>
+            <h1 className="text-6xl font-medium text-black text-left whitespace-nowrap">Global Address Forms</h1>
+            <p className="text-xl font-[300] text-black text-right ml-8 whitespace-normal max-w-md">Each country has its own address format. <br/>Choose yours to get started.</p>
           </div>
-          <div className="border-b border-gray-200 mb-10"></div>
+          <div className="border border-black border-[1px] mb-10"></div>
           {/* Country Selector */}
           <CountrySelector
             selectedCountry={selectedCountry}
@@ -28,10 +28,10 @@ function App() {
         </div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-10 text-sm text-black">
           {/* Left Column - Address Form */}
           <div className="lg:col-span-2">
-            <div className="bg-white border border-gray-200 p-10">
+            <div className="p-10">
               <AddressFormStructure
                 countryCode={selectedCountry}
                 language={language}
@@ -42,13 +42,13 @@ function App() {
 
           {/* Right Column - Examples and References */}
           <div className="space-y-10">
-            <div className="bg-white border border-gray-200 p-8">
+            <div className="p-8">
               <AddressExample
                 countryCode={selectedCountry}
                 language={language}
               />
             </div>
-            <div className="bg-white border border-gray-200 p-8">
+            <div className="p-8">
               <DesignerReference countryCode={selectedCountry} />
             </div>
           </div>

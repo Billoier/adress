@@ -16,20 +16,20 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
     <div className="space-y-4">
       {/* Header with Title and Language Switcher */}
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold text-gray-900">
+        <h2 className="text-2xl font-black text-black">
           {countryCode} Address Form
         </h2>
         
         {/* Language Switcher */}
         <div className="flex items-center space-x-3">
-          <span className="text-sm font-medium text-gray-700">Language:</span>
-          <div className="flex bg-gray-100 p-1">
+          <span className="text-sm font-medium text-black">Language:</span>
+          <div className="flex bg-transparent p-1">
             <button
               onClick={() => onLanguageChange("en")}
               className={`px-4 py-2 text-sm font-medium transition-all duration-200 ${
                 language === "en"
-                  ? "bg-white text-gray-900 shadow-sm"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                  ? "text-black font-bold underline"
+                  : "text-gray-600 hover:text-black"
               }`}
             >
               English
@@ -38,8 +38,8 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
               onClick={() => onLanguageChange("local")}
               className={`px-4 py-2 text-sm font-medium transition-all duration-200 ${
                 language === "local"
-                  ? "bg-white text-gray-900 shadow-sm"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                  ? "text-black font-bold underline"
+                  : "text-gray-600 hover:text-black"
               }`}
             >
               Local
@@ -48,7 +48,7 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
         </div>
       </div>
       
-      <form className="space-y-6">
+      <form className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {countryFields.fields.map((field, index) => {
             const isFullWidth = field.key === 'address1' || field.key === 'address2';
@@ -56,7 +56,7 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
             
             return (
               <div key={field.key} className={isFullWidth ? "md:col-span-2" : ""}>
-                <label className="block text-sm font-medium text-gray-700 mb-3">
+                <label className="block text-sm font-normal text-black mb-2">
                   {fieldLabel}
                   {field.required && <span className="text-red-500 ml-1">*</span>}
                 </label>
@@ -64,17 +64,17 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
                 {getInputField(field, fieldLabel)}
                 
                 {field.key === 'address2' && (
-                  <p className="mt-2 text-sm text-gray-500">(Optional)</p>
+                  <p className="mt-2 text-sm text-gray-400">(Optional)</p>
                 )}
               </div>
             );
           })}
         </div>
         
-        <div className="pt-4 border-t border-gray-200">
+        <div className="pt-4 border-t border-gray-300">
           <button
             type="submit"
-            className="w-full bg-gray-900 text-white py-4 px-8 font-medium hover:bg-gray-800 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 text-lg"
+            className="w-full text-black py-4 px-8 font-bold text-base border border-black bg-transparent hover:bg-gray-100 transition-all duration-200 focus:outline-none"
           >
             Save Address
           </button>
@@ -86,7 +86,7 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
 
 // 辅助函数：根据字段类型返回对应的输入组件
 const getInputField = (field, label) => {
-  const baseClasses = "w-full px-4 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-gray-500 text-gray-900 placeholder-gray-400 transition-all duration-200";
+  const baseClasses = "w-full px-0 py-2 border-0 border-b border-gray-300 bg-transparent focus:outline-none focus:border-black text-sm text-black placeholder-gray-400 transition-all duration-200";
   
   switch (field.key) {
     case 'firstName':
