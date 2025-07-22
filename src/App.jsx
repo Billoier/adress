@@ -28,29 +28,23 @@ function App() {
         </div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-10 text-sm text-black">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10 text-sm text-black">
           {/* Left Column - Address Form */}
           <div className="lg:col-span-2">
-            <div className="p-10">
-              <AddressFormStructure
-                countryCode={selectedCountry}
-                language={language}
-                onLanguageChange={setLanguage}
-              />
-            </div>
+            <AddressFormStructure
+              countryCode={selectedCountry}
+              language={language}
+              onLanguageChange={setLanguage}
+            />
           </div>
 
           {/* Right Column - Examples and References */}
-          <div className="space-y-10">
-            <div className="p-8">
-              <AddressExample
-                countryCode={selectedCountry}
-                language={language}
-              />
-            </div>
-            <div className="p-8">
-              <DesignerReference countryCode={selectedCountry} />
-            </div>
+          <div className="flex flex-col gap-8">
+            <AddressExample
+              countryCode={selectedCountry}
+              language={language}
+            />
+            <DesignerReference countryCode={selectedCountry} />
           </div>
         </div>
 

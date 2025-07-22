@@ -11,19 +11,19 @@ const DesignerReference = ({ countryCode }) => {
     );
   }
   return (
-    <div className="space-y-6">
-      <h3 className="text-lg font-black text-black">Design References</h3>
-      <div className="space-y-4">
-        <div className="border border-gray-300 p-6">
-          <div className="font-medium text-black mb-3 text-sm">Official Standards</div>
-          <ul className="space-y-2">
+    <div className="space-y-4 bg-gray-50 border border-gray-200 rounded-sm p-6">
+      <h3 className="text-lg font-medium text-black">Design References</h3>
+      <div className="space-y-3">
+        <div>
+          <div className="font-semibold text-black mb-2 text-sm">Official Standards</div>
+          <ul className="space-y-1">
             {ref.standards.map((item, idx) => (
               <li key={idx}>
                 <a 
                   href={item.url} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-sm text-black hover:underline block"
+                  className="text-sm text-black underline hover:opacity-80 block"
                 >
                   {item.label}
                 </a>
@@ -31,16 +31,16 @@ const DesignerReference = ({ countryCode }) => {
             ))}
           </ul>
         </div>
-        <div className="border border-gray-300 p-6">
-          <div className="font-medium text-black mb-3 text-sm">E-commerce Platforms</div>
-          <ul className="space-y-2">
+        <div>
+          <div className="font-semibold text-black mb-2 text-sm">E-commerce Platforms</div>
+          <ul className="space-y-1">
             {ref.ecommerce.map((item, idx) => (
               <li key={idx}>
                 <a 
                   href={item.url} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-sm text-black hover:underline block"
+                  className="text-sm text-black underline hover:opacity-80 block"
                 >
                   {item.label}
                 </a>
