@@ -13,39 +13,40 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
   }
 
   return (
-    <div className="space-y-4 bg-white border border-gray-200 rounded-sm p-8">
+    <div className="space-y-4 bg-white border border-gray-200 rounded-sm p-6">
       {/* Header with Title and Language Switcher */}
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-medium text-black">
+        <h2 className="text-lg font-normal text-black">
           {countryCode} Address Form
         </h2>
         
         {/* Language Switcher */}
-        <div className="flex items-center space-x-3">
-          <span className="text-sm font-normal text-black">Language:</span>
-          <div className="flex bg-transparent p-1">
-            <button
-              onClick={() => onLanguageChange("en")}
-              className={`px-4 py-2 text-sm font-medium transition-all duration-200 ${
-                language === "en"
-                  ? "text-black font-bold underline"
-                  : "text-gray-600 hover:text-black"
-              }`}
-            >
-              English
-            </button>
-            <button
-              onClick={() => onLanguageChange("local")}
-              className={`px-4 py-2 text-sm font-medium transition-all duration-200 ${
-                language === "local"
-                  ? "text-black font-bold underline"
-                  : "text-gray-600 hover:text-black"
-              }`}
-            >
-              Local
-            </button>
+        {getLocalLanguageName(countryCode) !== "EN" && (
+          <div className="flex items-center">
+            <div className="flex bg-gray-100 rounded-sm p-1">
+              <button
+                onClick={() => onLanguageChange("en")}
+                className={`px-3 py-1 text-sm font-medium transition-all duration-200 rounded-sm ${
+                  language === "en"
+                    ? "bg-black text-white"
+                    : "text-gray-600 hover:text-black"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => onLanguageChange("local")}
+                className={`px-3 py-1 text-sm font-medium transition-all duration-200 rounded-sm ${
+                  language === "local"
+                    ? "bg-black text-white"
+                    : "text-gray-600 hover:text-black"
+                }`}
+              >
+                {getLocalLanguageName(countryCode)}
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
       
       <form className="space-y-4">
@@ -129,8 +130,10 @@ const getInputField = (field, label) => {
             <option value="tx">Texas</option>
             <option value="fl">Florida</option>
           </select>
-          <span className="pointer-events-none absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs">
-            ▼
+          <span className="pointer-events-none absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+            </svg>
           </span>
         </div>
       );
@@ -190,8 +193,10 @@ const getInputField = (field, label) => {
             <option value="queens">Queens</option>
             <option value="bronx">Bronx</option>
           </select>
-          <span className="pointer-events-none absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 text-xs">
-            ▼
+          <span className="pointer-events-none absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" className="w-4 h-4">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+            </svg>
           </span>
         </div>
       );
@@ -205,6 +210,23 @@ const getInputField = (field, label) => {
         />
       );
   }
+};
+
+// 根据国家代码获取本地语言名称
+const getLocalLanguageName = (countryCode) => {
+  const languageMap = {
+    US: "EN",
+    MX: "ES",
+    CA: "EN",
+    BR: "PT",
+    GB: "EN",
+    FR: "FR",
+    IT: "IT",
+    DE: "DE",
+    ES: "ES",
+    NL: "NL"
+  };
+  return languageMap[countryCode] || "EN";
 };
 
 export default AddressFormStructure; 

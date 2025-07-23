@@ -17,11 +17,11 @@ const AddressExample = ({ countryCode, language = "en" }) => {
 
   return (
     <div className="space-y-4 bg-white border border-gray-200 rounded-sm p-6">
-      <h3 className="text-lg font-medium text-black">
+      <h3 className="text-lg font-normal text-black">
         Address Example
       </h3>
       <div>
-        <div className="text-sm text-black font-mono whitespace-pre-line leading-relaxed">
+        <div className="text-xs text-black font-mono whitespace-pre-line leading-relaxed">
           {displayText}
         </div>
       </div>

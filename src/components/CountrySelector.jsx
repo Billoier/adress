@@ -1,14 +1,14 @@
 import React from "react";
 
 const CountrySelector = ({ countries, selectedCountry, onSelect }) => (
-  <div className="flex gap-3 overflow-x-auto pb-2">
+  <div className="grid grid-cols-10 gap-3 pb-2">
     {countries.map((country) => {
       const isSelected = country.code === selectedCountry;
       return (
         <button
           key={country.code}
           onClick={() => onSelect(country.code)}
-          className={`relative flex flex-col items-center justify-center w-24 h-24 border text-xs font-normal transition-all duration-200 p-1
+          className={`relative flex flex-col items-center justify-center w-full h-24 border text-xs font-normal transition-all duration-200 p-1
             ${isSelected
               ? "bg-black text-white border-black"
               : "bg-white text-black border-gray-300 hover:border-black"

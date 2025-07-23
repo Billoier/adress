@@ -11,20 +11,22 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-8 py-12">
+      <div className="max-w-7xl mx-auto px-8 py-16">
         {/* Header Section */}
         <div className="mb-6 pb-0">
-          <div className="flex flex-row items-end justify-between mb-6">
+          <div className="flex flex-row items-end justify-between mb-8">
             <h1 className="text-6xl font-medium text-black text-left whitespace-nowrap">Global Address Forms</h1>
-            <p className="text-xl font-[300] text-black text-right ml-8 whitespace-normal max-w-md">Each country has its own address format. <br/>Choose yours to get started.</p>
+            <p className="text-xl font-[300] text-gray-600 text-right ml-8 whitespace-normal max-w-md">Each country has its own address format. <br/>Choose yours to get started.</p>
           </div>
-          <div className="border border-black border-[1px] mb-10"></div>
+          <div className="border border-black border-[0.5px] mb-10"></div>
           {/* Country Selector */}
-          <CountrySelector
-            selectedCountry={selectedCountry}
-            onSelect={setSelectedCountry}
-            countries={countries}
-          />
+          <div className="w-full">
+            <CountrySelector
+              selectedCountry={selectedCountry}
+              onSelect={setSelectedCountry}
+              countries={countries}
+            />
+          </div>
         </div>
 
         {/* Main Content */}
@@ -49,14 +51,15 @@ function App() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-10 text-center">
-          <p className="text-gray-500 text-sm mb-2">Designed by Yuxin Wang</p>
-          <div className="text-gray-400 text-sm">
-            <a href="mailto:yuxin.wang.sd@gmail.com" className="hover:text-gray-600 transition-colors">yuxin.wang.sd@gmail.com</a>
-            <span className="mx-2">—</span>
-            <a href="https://behance.net/yuxindesign" target="_blank" rel="noopener noreferrer" className="hover:text-gray-600 transition-colors">behance.net/yuxindesign</a>
-          </div>
-        </footer>
+        <div className="fixed bottom-0 left-0 w-screen z-50 bg-white">
+          <div className="border-t border-gray-300" style={{ borderTopWidth: '0.5px' }}></div>
+          <footer className="text-center py-1">
+            <p className="text-gray-400 text-xs mb-0.5">Designed by Yuxin Wang</p>
+            <div className="text-gray-300 text-xs">
+              <a href="mailto:yuxin.wang.sd@gmail.com" className="hover:text-gray-500 transition-colors">yuxin.wang.sd@gmail.com</a>
+            </div>
+          </footer>
+        </div>
       </div>
     </div>
   );
