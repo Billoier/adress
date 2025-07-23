@@ -15,8 +15,9 @@ export const addressFields = {
     fields: [
       { key: "firstName", required: true, en: "First Name", local: "Nombre" },
       { key: "lastName", required: true, en: "Last Name", local: "Apellido" },
-      { key: "address1", required: true, en: "Street and Number", local: "Calle y Número" },
-      { key: "address2", required: false, en: "Apartment/Interior (Optional)", local: "Departamento / Interior (Opcional)" },
+      { key: "street", required: true, en: "Street", local: "Calle" },
+      { key: "number", required: true, en: "Number", local: "Número exterior" },
+      { key: "address2", required: false, en: "Apartment/Interior (Optional)", local: "Número interior (Opcional)" },
       { key: "neighborhood", required: true, en: "Neighborhood", local: "Colonia" },
       { key: "city", required: true, en: "City", local: "Ciudad" },
       { key: "state", required: true, en: "State", local: "Estado" },
@@ -40,7 +41,7 @@ export const addressFields = {
     fields: [
       { key: "firstName", required: true, en: "First Name", local: "Nome" },
       { key: "lastName", required: true, en: "Last Name", local: "Sobrenome" },
-      { key: "address1", required: true, en: "Street", local: "Rua" },
+      { key: "street", required: true, en: "Street", local: "Rua" },
       { key: "number", required: true, en: "Number", local: "Número" },
       { key: "complement", required: false, en: "Complement (Optional)", local: "Complemento (Opcional)" },
       { key: "neighborhood", required: true, en: "Neighborhood", local: "Bairro" },
@@ -65,8 +66,8 @@ export const addressFields = {
     fields: [
       { key: "firstName", required: true, en: "First Name", local: "Prénom" },
       { key: "lastName", required: true, en: "Last Name", local: "Nom" },
-      { key: "address1", required: true, en: "Street and Number", local: "Rue et Numéro" },
-      { key: "address2", required: false, en: "Additional Information (Optional)", local: "Complément d'adresse (Optionnel)" },
+      { key: "address1", required: true, en: "Street and Number", local: "Rue et numéro" },
+      { key: "address2", required: false, en: "Additional Info (Optional)", local: "Complément d'adresse (Optionnel)" },
       { key: "postalCode", required: true, en: "Postal Code", local: "Code Postal" },
       { key: "city", required: true, en: "City", local: "Ville" },
       { key: "phone", required: false, en: "Phone Number", local: "Téléphone" }
@@ -76,7 +77,8 @@ export const addressFields = {
     fields: [
       { key: "firstName", required: true, en: "First Name", local: "Nome" },
       { key: "lastName", required: true, en: "Last Name", local: "Cognome" },
-      { key: "address1", required: true, en: "Street and Number", local: "Indirizzo" },
+      { key: "street", required: true, en: "Street", local: "Via" },
+      { key: "number", required: true, en: "House Number", local: "Numero civico" },
       { key: "address2", required: false, en: "Additional Info (Optional)", local: "Informazioni aggiuntive (Opzionale)" },
       { key: "postalCode", required: true, en: "Postal Code", local: "CAP" },
       { key: "city", required: true, en: "City", local: "Città" },
@@ -88,8 +90,9 @@ export const addressFields = {
     fields: [
       { key: "firstName", required: true, en: "First Name", local: "Vorname" },
       { key: "lastName", required: true, en: "Last Name", local: "Nachname" },
-      { key: "address1", required: true, en: "Street and Number", local: "Straße und Hausnummer" },
-      { key: "address2", required: false, en: "Additional Information (Optional)", local: "Zusatzinformationen (Optional)" },
+      { key: "street", required: true, en: "Street", local: "Straße" },
+      { key: "number", required: true, en: "House Number", local: "Hausnummer" },
+      { key: "address2", required: false, en: "Additional Info (Optional)", local: "Zusatzinformationen (Optional)" },
       { key: "postalCode", required: true, en: "Postal Code", local: "PLZ" },
       { key: "city", required: true, en: "City", local: "Stadt" },
       { key: "phone", required: false, en: "Phone Number", local: "Telefon" }
@@ -111,7 +114,8 @@ export const addressFields = {
     fields: [
       { key: "firstName", required: true, en: "First Name", local: "Voornaam" },
       { key: "lastName", required: true, en: "Last Name", local: "Achternaam" },
-      { key: "address1", required: true, en: "Street and Number", local: "Straat en huisnummer" },
+      { key: "street", required: true, en: "Street", local: "Straat" },
+      { key: "number", required: true, en: "House Number", local: "Huisnummer" },
       { key: "address2", required: false, en: "Addition (Optional)", local: "Toevoeging (optioneel)" },
       { key: "postalCode", required: true, en: "Postal Code", local: "Postcode" },
       { key: "city", required: true, en: "City", local: "Plaats" },
