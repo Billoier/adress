@@ -11,7 +11,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-8 py-16">
+      <div className="max-w-6xl mx-auto px-8 py-16">
         {/* Header Section */}
         <div className="mb-6 pb-0">
           <div className="flex flex-row items-end justify-between mb-8">

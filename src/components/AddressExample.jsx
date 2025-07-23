@@ -17,7 +17,7 @@ const AddressExample = ({ countryCode, language = "en" }) => {
 
   return (
     <div className="space-y-4 bg-white border border-gray-200 rounded-sm p-6">
-      <h3 className="text-lg font-normal text-black">
+      <h3 className="text-xl font-normal text-black">
         Address Example
       </h3>
       <div>

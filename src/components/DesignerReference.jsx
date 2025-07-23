@@ -12,7 +12,7 @@ const DesignerReference = ({ countryCode }) => {
   }
   return (
     <div className="space-y-4 bg-gray-50 border border-gray-200 rounded-sm p-6">
-      <h3 className="text-lg font-normal text-black">Design References</h3>
+      <h3 className="text-xl font-normal text-black">Design References</h3>
       <div className="space-y-3">
         <div>
           <div className="font-semibold text-black mb-2 text-sm">Official Standards</div>

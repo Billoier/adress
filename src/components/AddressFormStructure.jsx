@@ -16,7 +16,7 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
     <div className="space-y-4 bg-white border border-gray-200 rounded-sm p-6">
       {/* Header with Title and Language Switcher */}
       <div className="flex justify-between items-center">
-        <h2 className="text-lg font-normal text-black">
+        <h2 className="text-xl font-normal text-black">
           {countryCode} Address Form
         </h2>
         
@@ -72,7 +72,7 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
           })}
         </div>
         
-        <div className="pt-4 border-t border-gray-200">
+        <div className="pt-4">
           <button
             type="submit"
             className="w-full bg-black text-white py-3 px-8 font-medium text-base rounded-none hover:bg-gray-900 transition-all duration-200 focus:outline-none"
@@ -95,17 +95,25 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder={`Enter ${label.toLowerCase()}`}
+          placeholder=""
           className={baseClasses}
         />
       );
       
     case 'address1':
+      return (
+        <input
+          type="text"
+          placeholder=""
+          className={baseClasses}
+        />
+      );
+      
     case 'address2':
       return (
         <input
           type="text"
-          placeholder={`Enter ${label.toLowerCase()}`}
+          placeholder={label.includes('Optional') || label.toLowerCase().includes('optional') ? label : ""}
           className={baseClasses}
         />
       );
@@ -114,7 +122,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder="Enter city"
+          placeholder=""
           className={baseClasses}
         />
       );
@@ -124,7 +132,7 @@ const getInputField = (field, label) => {
       return (
         <div className="relative">
           <select className={baseClasses}>
-            <option value="">Select {label.toLowerCase()}</option>
+            <option value="">{label}</option>
             <option value="ny">New York</option>
             <option value="ca">California</option>
             <option value="tx">Texas</option>
@@ -142,7 +150,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder="Enter postal code"
+          placeholder=""
           className={baseClasses}
         />
       );
@@ -151,7 +159,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="tel"
-          placeholder="Enter phone number"
+          placeholder=""
           className={baseClasses}
         />
       );
@@ -160,7 +168,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder="Enter neighborhood"
+          placeholder=""
           className={baseClasses}
         />
       );
@@ -169,7 +177,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="number"
-          placeholder="Enter number"
+          placeholder=""
           className={baseClasses}
         />
       );
@@ -178,7 +186,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder="Enter complement"
+          placeholder={label.includes('Optional') || label.toLowerCase().includes('optional') ? label : ""}
           className={baseClasses}
         />
       );
@@ -187,7 +195,7 @@ const getInputField = (field, label) => {
       return (
         <div className="relative">
           <select className={baseClasses}>
-            <option value="">Select county</option>
+            <option value="">County</option>
             <option value="manhattan">Manhattan</option>
             <option value="brooklyn">Brooklyn</option>
             <option value="queens">Queens</option>
@@ -205,7 +213,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder={`Enter ${label.toLowerCase()}`}
+          placeholder=""
           className={baseClasses}
         />
       );
