@@ -62,7 +62,7 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
                   {field.required && <span className="text-red-500 ml-1">*</span>}
                 </label>
                 
-                {getInputField(field, fieldLabel)}
+                {getInputField(field, fieldLabel, language)}
                 
                 {field.key === 'address2' && (
                   <p className="mt-1 text-xs text-gray-400">(Optional)</p>
@@ -86,8 +86,16 @@ const AddressFormStructure = ({ countryCode, language = "en", onLanguageChange }
 };
 
 // 辅助函数：根据字段类型返回对应的输入组件
-const getInputField = (field, label) => {
+const getInputField = (field, label, language = "en") => {
   const baseClasses = "w-full px-2 py-2 border border-gray-300 bg-white focus:outline-none focus:border-black text-sm text-black placeholder-gray-400 transition-all duration-200 rounded-none appearance-none pr-8";
+  
+  // 获取对应语言的placeholder
+  const getPlaceholder = () => {
+    if (field.placeholder) {
+      return language === "en" ? field.placeholder.en : field.placeholder.local;
+    }
+    return "";
+  };
   
   switch (field.key) {
     case 'firstName':
@@ -95,25 +103,27 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder=""
+          placeholder={getPlaceholder()}
           className={baseClasses}
         />
       );
       
     case 'address1':
+    case 'street':
       return (
         <input
           type="text"
-          placeholder=""
+          placeholder={getPlaceholder()}
           className={baseClasses}
         />
       );
       
     case 'address2':
+    case 'complement':
       return (
         <input
           type="text"
-          placeholder={label.includes('Optional') || label.toLowerCase().includes('optional') ? label : ""}
+          placeholder={getPlaceholder()}
           className={baseClasses}
         />
       );
@@ -122,7 +132,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder=""
+          placeholder={getPlaceholder()}
           className={baseClasses}
         />
       );
@@ -132,7 +142,7 @@ const getInputField = (field, label) => {
       return (
         <div className="relative">
           <select className={baseClasses}>
-            <option value="">{label}</option>
+            <option value="">{getPlaceholder()}</option>
             <option value="ny">New York</option>
             <option value="ca">California</option>
             <option value="tx">Texas</option>
@@ -150,7 +160,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder=""
+          placeholder={getPlaceholder()}
           className={baseClasses}
         />
       );
@@ -159,7 +169,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="tel"
-          placeholder=""
+          placeholder={getPlaceholder()}
           className={baseClasses}
         />
       );
@@ -168,7 +178,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder=""
+          placeholder={getPlaceholder()}
           className={baseClasses}
         />
       );
@@ -177,16 +187,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="number"
-          placeholder=""
-          className={baseClasses}
-        />
-      );
-      
-    case 'complement':
-      return (
-        <input
-          type="text"
-          placeholder={label.includes('Optional') || label.toLowerCase().includes('optional') ? label : ""}
+          placeholder={getPlaceholder()}
           className={baseClasses}
         />
       );
@@ -213,7 +214,7 @@ const getInputField = (field, label) => {
       return (
         <input
           type="text"
-          placeholder=""
+          placeholder={getPlaceholder()}
           className={baseClasses}
         />
       );
